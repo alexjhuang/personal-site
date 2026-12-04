@@ -407,9 +407,16 @@ function Home() {
               ))}
             </h1>
             <p className="hero-copy mx-auto mt-6 max-w-[36rem] text-lg leading-relaxed text-fog/90 md:text-xl">
-              I build compilers for AWS Trainium. At Annapurna Labs, I work on
-              how the NKI compiler schedules instructions for large language
-              model kernels.
+              At Annapurna Labs, I work on dependency analysis, memory
+              allocation, and instruction scheduling for the{" "}
+              <a className="inline-link" href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/index.html">
+                NKI
+              </a>{" "}
+              and graph compilers on{" "}
+              <a className="inline-link" href="https://aws.amazon.com/ai/machine-learning/trainium/">
+                AWS Trainium
+              </a>
+              .
             </p>
             <a className="text-link mt-7 text-base md:text-lg" href="#experience">
               Explore my compiler work
@@ -477,9 +484,8 @@ function Home() {
             <div className="space-y-6">
               <h2 className="section-header">About</h2>
               <p className="text-xl leading-relaxed text-fog/90 md:text-2xl">
-                I like systems problems that get more interesting the closer
-                you get to the hardware, from Kubernetes to compilers to
-                kernels.
+                I enjoy building fast, scalable systems for ML workloads, from
+                Kubernetes clusters to compilers to kernels.
               </p>
               <div className="max-w-[60ch] space-y-4 text-lg text-fog/75">
                 <p>
