@@ -36,7 +36,8 @@ const experiences = [
     title: "ML Compiler Engineer",
     dates: "Aug 2026 — Present",
     src: "/artifacts/annapurna-labs-squarelogo-1582700117666.jpg",
-    highlight: "Own instruction scheduling for the NKI compiler on AWS Trainium.",
+    highlight:
+      "Own dependency analysis, memory allocation, and instruction scheduling on AWS Trainium accelerators.",
     bullets: [
       "Drive performance across production LLM kernels through kernel profiling and targeted scheduling heuristics.",
       "Architect core compiler algorithms for allocation and dependency analysis on Trainium accelerators.",
@@ -49,11 +50,12 @@ const experiences = [
     dates: "Oct 2025 — Jan 2026",
     src: "/artifacts/annapurna-labs-squarelogo-1582700117666.jpg",
     highlight:
-      "Tuned tile sizes and buffering to exceed 85% hardware FLOP utilization (HFU) across 1K–8K shapes.",
+      "Founding engineer on the compiler backend for NKI, a kernel domain-specific language for AWS Trainium.",
     bullets: [
-      "Founding engineer on the NKI compiler backend; NKI is a Triton-like kernel DSL for Trainium and Inferentia.",
-      "Optimized MatMul and FlashAttention kernels with DMA prefetching and software pipelining.",
+      // HFU result kept apart from the kernels bullet: the source doesn't say which kernel it was measured on.
+      "Tuned tile sizes and buffering to exceed 85% hardware FLOP utilization (HFU) across 1K–8K shapes.",
       "Designed compiler passes for loop scheduling and allocation in MLIR/NISA dialects.",
+      "Optimized MatMul and FlashAttention kernels with DMA prefetching and software pipelining.",
     ],
   },
   {
