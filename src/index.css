@@ -166,12 +166,14 @@ section[id] {
   }
 }
 
-/* Spacious only where there is room; short laptops and phones size to content. */
+/* Large screens: the hero fills the first screen below the 6rem header, so nothing peeks in.
+   Short laptops and phones size to content. */
 @media (min-width: 1024px) and (min-height: 860px) {
   .hero {
     display: flex;
     align-items: center;
-    min-height: 68vh;
+    min-height: calc(100vh - 6rem);
+    min-height: calc(100svh - 6rem);
   }
 }
 
