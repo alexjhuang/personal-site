@@ -232,6 +232,20 @@ section[id] {
   text-decoration-color: currentColor;
 }
 
+/* Links inside running text: underline marks them, so color can stay with the sentence. */
+.inline-link {
+  padding: 0.15em 0; /* taller tap area without changing line height */
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 107, 74, 0.7);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
+}
+
+.inline-link:hover {
+  color: #ff8a6e;
+}
+
 /* Lighter over the grid, which can put an ember line right behind the link. */
 .hero .text-link {
   color: #ff8a6e;
