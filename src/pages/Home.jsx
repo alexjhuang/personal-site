@@ -50,7 +50,7 @@ const experiences = [
     dates: "Oct 2025 — Jan 2026",
     src: "/artifacts/annapurna-labs-squarelogo-1582700117666.jpg",
     highlight:
-      "Founding engineer on the compiler backend for NKI, a kernel domain-specific language for AWS Trainium.",
+      "Founding engineer on the compiler backend for the Neuron Kernel Interface (NKI), a domain-specific language for writing kernels on AWS Trainium.",
     bullets: [
       // HFU result kept apart from the kernels bullet: the source doesn't say which kernel it was measured on.
       "Tuned tile sizes and buffering to exceed 85% hardware FLOP utilization (HFU) across 1K–8K shapes.",
