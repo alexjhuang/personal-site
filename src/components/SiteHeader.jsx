@@ -2,35 +2,43 @@ import { showSpotify } from "../lib/features.js";
 
 function SiteHeader() {
   return (
-    <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-8 pb-6 pt-8">
-      <a href="/" className="text-base uppercase tracking-[0.3em] text-fog/70">
+    <header className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 pb-4 pt-5 sm:gap-x-6 sm:px-8 md:pb-6 md:pt-8 lg:flex-nowrap">
+      <a href="/" className="py-2 text-sm uppercase tracking-[0.2em] text-fog/80 transition hover:text-ember sm:text-base sm:tracking-[0.3em]">
         Alex Huang
       </a>
-      <nav className="hidden items-center gap-8 text-base uppercase tracking-[0.26em] text-fog/70 md:flex">
-        <a className="transition hover:text-ember" href="/#about">
-          About
-        </a>
-        <a className="transition hover:text-ember" href="/#experience">
-          Experience
-        </a>
-        <a className="transition hover:text-ember" href="/#substack">
-          Writing
-        </a>
-        {showSpotify && <a className="spotify-nav" href="/#spotify" aria-label="Spotify">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.6 14.7c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.4-1.1-.3.1-.7-.2-.7-.5s.2-.7.5-.7c4.1-.8 7.6-.4 10.4 1.3.3.2.4.6.1.8zm1.3-3c-.2.3-.6.5-1 .3-2.9-1.8-7.4-2.4-10.8-1.3-.4.1-.8-.1-.9-.5-.1-.4.1-.8.5-.9 3.9-1.2 8.8-.6 12.1 1.5.3.2.5.6.3.9zm.1-3.2c-3.4-2-9-2.2-12.3-1.2-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.8-1.2 9.9-1 13.8 1.4.4.2.5.7.3 1.1-.2.4-.7.5-1.1.2z" />
-          </svg>
-        </a>}
+      <nav aria-label="Sections" className="order-last w-full lg:order-none lg:w-auto">
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs uppercase tracking-[0.16em] text-fog/75 sm:gap-x-6 sm:text-sm sm:tracking-[0.2em] lg:gap-8 lg:text-base lg:tracking-[0.26em]">
+          <li>
+            <a className="inline-block py-2 transition hover:text-ember" href="/#substack">
+              Selected work
+            </a>
+          </li>
+          <li>
+            <a className="inline-block py-2 transition hover:text-ember" href="/#experience">
+              Experience
+            </a>
+          </li>
+          <li>
+            <a className="inline-block py-2 transition hover:text-ember" href="/#about">
+              About
+            </a>
+          </li>
+          {showSpotify && <li><a className="spotify-nav" href="/#spotify" aria-label="Spotify">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.6 14.7c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.4-1.1-.3.1-.7-.2-.7-.5s.2-.7.5-.7c4.1-.8 7.6-.4 10.4 1.3.3.2.4.6.1.8zm1.3-3c-.2.3-.6.5-1 .3-2.9-1.8-7.4-2.4-10.8-1.3-.4.1-.8-.1-.9-.5-.1-.4.1-.8.5-.9 3.9-1.2 8.8-.6 12.1 1.5.3.2.5.6.3.9zm.1-3.2c-3.4-2-9-2.2-12.3-1.2-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.8-1.2 9.9-1 13.8 1.4.4.2.5.7.3 1.1-.2.4-.7.5-1.1.2z" />
+            </svg>
+          </a></li>}
+        </ul>
       </nav>
-      <div className="flex items-center gap-6 text-fog/70">
+      <div className="-mr-2 flex items-center text-fog/75 sm:gap-3">
         <a
-          className="transition hover:text-ember"
+          className="rounded-full p-2 transition hover:text-ember"
           href="https://github.com/alexjhuang"
           aria-label="GitHub"
         >
           <svg
             viewBox="0 0 24 24"
-            className="h-6 w-6"
+            className="h-5 w-5 sm:h-6 sm:w-6"
             fill="currentColor"
             aria-hidden="true"
           >
@@ -38,13 +46,13 @@ function SiteHeader() {
           </svg>
         </a>
         <a
-          className="transition hover:text-ember"
+          className="rounded-full p-2 transition hover:text-ember"
           href="https://linkedin.com/in/alexjhuang"
           aria-label="LinkedIn"
         >
           <svg
             viewBox="0 0 24 24"
-            className="h-6 w-6"
+            className="h-5 w-5 sm:h-6 sm:w-6"
             fill="currentColor"
             aria-hidden="true"
           >
@@ -52,13 +60,13 @@ function SiteHeader() {
           </svg>
         </a>
         <a
-          className="transition hover:text-ember"
+          className="rounded-full p-2 transition hover:text-ember"
           href="https://substack.com/@alexjhuang"
           aria-label="Substack"
         >
           <svg
             viewBox="0 0 24 24"
-            className="h-6 w-6"
+            className="h-5 w-5 sm:h-6 sm:w-6"
             fill="currentColor"
             aria-hidden="true"
           >
@@ -66,13 +74,13 @@ function SiteHeader() {
           </svg>
         </a>
         <a
-          className="transition hover:text-ember"
+          className="rounded-full p-2 transition hover:text-ember"
           href="mailto:alexjinghuang@gmail.com"
           aria-label="Email"
         >
           <svg
             viewBox="0 0 24 24"
-            className="h-6 w-6"
+            className="h-5 w-5 sm:h-6 sm:w-6"
             fill="currentColor"
             aria-hidden="true"
           >

@@ -6,29 +6,53 @@ import { showSpotify } from "../lib/features.js";
 const heroText = "ML Systems";
 const heroWords = heroText.split(" ");
 
+const email = "alexjinghuang@gmail.com";
+const pygdebiasPaper = "https://doi.org/10.1145/3589335.3651239";
+
+const selectedWork = [
+  {
+    meta: ["Essay", "Substack", "Oct 28, 2026"],
+    title: "Running Atari Breakout on a Network of Billiard Ball Collisions",
+    description:
+      "How a compiler turns Breakout’s 71-bit game logic into a mirror layout and ball schedule for a billiard-ball cellular automaton, where every collision is timed by the circuit’s geometry.",
+    href: "https://alexjhuang.substack.com/p/running-atari-breakout-on-a-network",
+    cta: "Read the article",
+  },
+  {
+    meta: ["Paper", "WWW ’24 Companion"],
+    title: "PyGDebias",
+    description:
+      "A Python library that packages graph datasets and fairness-aware graph learning algorithms behind one interface, so debiasing methods can be compared side by side.",
+    byline: "Co-authored with Yushun Dong et al.",
+    href: pygdebiasPaper,
+    cta: "Read the paper",
+  },
+];
+const featuredLinks = new Set(selectedWork.map((item) => item.href));
+
 const experiences = [
   {
     company: "Annapurna Labs",
     title: "ML Compiler Engineer",
     dates: "Aug 2026 — Present",
-    logo: "image",
     src: "/artifacts/annapurna-labs-squarelogo-1582700117666.jpg",
+    highlight: "Own instruction scheduling for the NKI compiler on AWS Trainium.",
     bullets: [
-      "Architected core compiler algorithms for allocation, dependency analysis, and instruction scheduling on Trainium accelerators.",
-      "Owned the NKI compiler's instruction scheduler for Trainium and drove performance improvements across production LLM kernels through kernel profiling and targeted scheduling heuristics.",
-      "Led compiler correctness efforts across scheduling and dependency analysis, diagnosing and resolving miscompilations involving multi-core synchronization and memory ordering.",
+      "Drive performance across production LLM kernels through kernel profiling and targeted scheduling heuristics.",
+      "Architect core compiler algorithms for allocation and dependency analysis on Trainium accelerators.",
+      "Lead correctness work across scheduling and dependency analysis, diagnosing and fixing miscompilations involving multi-core synchronization and memory ordering.",
     ],
   },
   {
     company: "Annapurna Labs",
     title: "ML Compiler Engineer Intern — Neuron Kernel Interface",
     dates: "Oct 2025 — Jan 2026",
-    logo: "image",
     src: "/artifacts/annapurna-labs-squarelogo-1582700117666.jpg",
+    highlight:
+      "Tuned tile sizes and buffering to exceed 85% hardware FLOP utilization (HFU) across 1K–8K shapes.",
     bullets: [
-      "Founding engineer for the NKI compiler backend — a Triton-like kernel DSL for Trainium/Inferentia.",
+      "Founding engineer on the NKI compiler backend; NKI is a Triton-like kernel DSL for Trainium and Inferentia.",
       "Optimized MatMul and FlashAttention kernels with DMA prefetching and software pipelining.",
-      "Tuned tile sizes and buffering to reach >85% HFU utilization across 1K–8K shapes.",
       "Designed compiler passes for loop scheduling and allocation in MLIR/NISA dialects.",
     ],
   },
@@ -36,11 +60,11 @@ const experiences = [
     company: "Tesla — Inference Hardware",
     title: "Autopilot Engineer Intern",
     dates: "Aug 2025 — Oct 2025",
-    logo: "image",
     src: "/artifacts/tesla-logo-tesla-icon-transparent-png-free-vector.jpg",
+    highlight:
+      "Evaluated multi-chip interconnect topologies for matrix multiplication and convolution workloads.",
     bullets: [
-      "Enabled AI5 chip for large-scale distributed training and inference.",
-      "Evaluated multi-SoC interconnect topologies for MAC-heavy GEMM/conv workloads.",
+      "Enabled the AI5 chip for large-scale distributed training and inference.",
       "Prototyped agentic-AI–assisted RTL for interconnect adapters and MAC-side FIFOs.",
     ],
   },
@@ -48,37 +72,36 @@ const experiences = [
     company: "Amazon Web Services — ML Accelerator",
     title: "Software Development Engineer Intern — ML Systems",
     dates: "May 2025 — Aug 2025",
-    logo: "image",
     src: "/artifacts/awslogo.jpg",
+    highlight: "Built a Kubernetes node-targeting algorithm with pre-launch diagnostics.",
     bullets: [
-      "Engineered a node targeting algorithm for Kubernetes with pre-launch diagnostics.",
-      "Maintained orchestration for 1,200+ training/inference workloads per hour.",
-      "Implemented resource sharing and priority queuing to boost utilization >95%.",
+      "Maintained orchestration for 1,200+ training and inference workloads per hour.",
+      "Implemented resource sharing and priority queuing to boost utilization above 95%.",
     ],
   },
   {
     company: "Amazon Web Services — Elastic Container Service",
     title: "Software Development Engineer Intern",
     dates: "May 2024 — Aug 2024",
-    logo: "image",
     src: "/artifacts/awslogo.jpg",
+    highlight: "Automated AMI release notifications to 150,000+ subscribers.",
     bullets: [
       "Built backend infrastructure for functional testing and resource provisioning.",
       "Integrated a continuous testing suite for ECS agent releases.",
-      "Automated AMI release notifications to 150,000+ subscribers.",
     ],
   },
   {
     company: "University of Virginia",
     title: "Undergraduate Machine Learning Researcher",
     dates: "Sep 2022 — Jul 2023",
-    logo: "image",
     src: "/artifacts/UVA-Logo.svg",
+    highlight:
+      "Co-authored PyGDebias, a Python library for debiasing in graph learning (WWW ’24 Companion).",
     bullets: [
-      "Authored “PyGDebias: A Python Library for Debiasing in Graph Learning” (WWW'24).",
-      "Ran hyper-parameter tuning via grid and random search.",
-      "Built metrics for six+ graph neural networks and analyzed large datasets.",
+      "Ran hyperparameter tuning via grid and random search.",
+      "Built metrics for 6+ graph neural networks and analyzed large datasets.",
     ],
+    link: { href: pygdebiasPaper, label: "Read the PyGDebias paper" },
   },
 ];
 
@@ -87,7 +110,6 @@ const educationItems = [
     school: "University of Virginia",
     title: "B.S. Computer Science & Mathematics",
     dates: "Aug 2022 — May 2026",
-    logo: "image",
     src: "/artifacts/UVA-Logo.svg",
     csCourses: [
       { name: "Learning in Robotics", code: "CS 6501" },
@@ -124,10 +146,16 @@ const educationItems = [
     school: "Thomas Jefferson High School for Science and Technology",
     title: "STEM Focus",
     dates: "Aug 2018 — May 2022",
-    logo: "image",
     src: "/artifacts/TJlogo.jpg",
-    courses: ["Course list coming soon."],
   },
+];
+
+const hobbies = ["Climbing", "Basketball", "Tennis", "Reading", "Traveling", "Food"];
+
+const contactLinks = [
+  { label: "GitHub", href: "https://github.com/alexjhuang" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/alexjhuang" },
+  { label: "Substack", href: "https://substack.com/@alexjhuang" },
 ];
 
 const defaultSpotifyWave = [
@@ -160,6 +188,86 @@ function formatMinutes(minutes) {
 function getTodayLabel() {
   const labels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   return labels[new Date().getDay()];
+}
+
+function Chevron() {
+  return (
+    <svg
+      className="entry-chevron-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function Role({ role, index }) {
+  const [open, setOpen] = useState(index === 0);
+  const detailsId = `role-${index}-details`;
+
+  return (
+    <li className={`entry${open ? " is-open" : ""}`}>
+      <h3>
+        <button
+          type="button"
+          className="entry-head role-toggle"
+          aria-expanded={open}
+          aria-controls={detailsId}
+          onClick={() => setOpen(!open)}
+        >
+          <img className="entry-logo" src={role.src} alt="" />
+          <span className="entry-name">
+            <span className="entry-title">{role.title}</span>
+            <span className="sr-only">, </span>
+            <span className="entry-sub">{role.company}</span>
+            <span className="sr-only">, </span>
+          </span>
+          <span className="entry-dates">{role.dates}</span>
+          <span className="entry-chevron">
+            <Chevron />
+          </span>
+        </button>
+      </h3>
+      <div className="entry-body">
+        <p className="role-highlight">{role.highlight}</p>
+        <div className="role-details" id={detailsId} hidden={!open}>
+          <ul>
+            {role.bullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+          {role.link && (
+            <a className="text-link mt-4" href={role.link.href}>
+              {role.link.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function CourseList({ heading, courses }) {
+  return (
+    <div>
+      <p className="edu-heading">{heading}</p>
+      <ul>
+        {courses.map((course) => (
+          <li key={`${course.name}-${course.code}`}>
+            <span className="edu-course-name">{course.name}</span>
+            <span className="edu-course-code">{course.code}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function Home() {
@@ -210,17 +318,32 @@ function Home() {
   }, []);
 
   useEffect(() => {
-    const elements = document.querySelectorAll("[data-reveal]");
+    // The browser's own jump to a URL fragment happens before React renders the sections.
+    // Must run before the reveal effect below so the target isn't marked pending.
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView();
+  }, []);
+
+  useEffect(() => {
+    // Only sections still below the fold are hidden, and only until they first scroll in,
+    // so content stays readable if the observer never fires. CSS skips this under reduced motion.
+    if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          entry.target.classList.toggle("is-visible", entry.isIntersecting);
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove("reveal-pending");
+          observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+      { rootMargin: "0px 0px -10% 0px" }
     );
 
-    elements.forEach((element) => observer.observe(element));
+    document.querySelectorAll("[data-reveal]").forEach((element) => {
+      if (element.getBoundingClientRect().top < window.innerHeight) return;
+      element.classList.add("reveal-pending");
+      observer.observe(element);
+    });
     return () => observer.disconnect();
   }, []);
 
@@ -247,34 +370,35 @@ function Home() {
   const topTracks = spotifyData.topTracks || [];
   const topArtists = spotifyData.topArtists || [];
   const todayLabel = getTodayLabel();
+  const morePosts = posts.filter((post) => !featuredLinks.has(post.link));
 
   return (
     <div className="min-h-screen bg-ink text-fog">
-      <section className="hero-mesh relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 mesh-bg mesh-bg--far" />
-        <div className="pointer-events-none absolute inset-0 mesh-bg" />
-        <div className="pointer-events-none absolute inset-0 mesh-light" />
-        <div
-          className="pointer-events-none absolute inset-0 mesh-highlight"
-          style={{
-            "--glow-x": `${glow.x}%`,
-            "--glow-y": `${glow.y}%`,
-          }}
-        />
-        <div className="pointer-events-none absolute inset-0 bg-halo opacity-30" />
-        <div className="pointer-events-none absolute -right-32 top-12 h-72 w-72 rounded-full bg-ember/10 blur-[120px] motion-safe:animate-pulseSlow" />
+      <SiteHeader />
 
-        <SiteHeader />
+      <main>
+        <section className="hero">
+          <div className="hero-bg" aria-hidden="true">
+            <div className="absolute inset-0 mesh-bg mesh-bg--far" />
+            <div className="absolute inset-0 mesh-bg" />
+            <div className="absolute inset-0 mesh-light" />
+            <div
+              className="absolute inset-0 mesh-highlight"
+              style={{
+                "--glow-x": `${glow.x}%`,
+                "--glow-y": `${glow.y}%`,
+              }}
+            />
+            <div className="absolute inset-0 bg-halo opacity-30" />
+            <div className="absolute -right-32 top-12 h-72 w-72 rounded-full bg-ember/10 blur-[120px] motion-safe:animate-pulseSlow" />
+          </div>
 
-        <main className="relative z-10 mx-auto flex min-h-[calc(100vh-96px)] w-full max-w-5xl items-center justify-center px-8 text-center">
-          <div className="space-y-6">
-            <p className="text-sm uppercase tracking-[0.35em] text-fog/60 motion-safe:animate-rise">
-              Alex Huang
+          <div className="relative mx-auto w-full max-w-3xl px-5 text-center sm:px-8">
+            <p className="text-xs uppercase tracking-[0.3em] text-fog/75 sm:text-sm">
+              Compilers <span aria-hidden="true">·</span> Kernels{" "}
+              <span aria-hidden="true">·</span> Clusters
             </p>
-            <h1
-              className="font-display text-5xl font-semibold leading-tight text-fog motion-safe:animate-rise md:text-7xl"
-              style={{ animationDelay: "120ms" }}
-            >
+            <h1 className="mt-5 font-display text-5xl font-semibold leading-tight text-fog md:text-7xl">
               {heroWords.map((word, index) => (
                 <span className="hero-word" key={`${word}-${index}`}>
                   {word}
@@ -282,353 +406,247 @@ function Home() {
                 </span>
               ))}
             </h1>
-            <p
-              className="text-base uppercase tracking-[0.32em] text-fog/60 motion-safe:animate-rise"
-              style={{ animationDelay: "220ms" }}
-            >
-              Compilers · Kernels · Clusters
+            <p className="hero-copy mx-auto mt-6 max-w-[36rem] text-lg leading-relaxed text-fog/90 md:text-xl">
+              I build compilers for AWS Trainium. At Annapurna Labs, I work on
+              how the NKI compiler schedules instructions for large language
+              model kernels.
             </p>
+            <a className="text-link mt-7 text-base md:text-lg" href="#experience">
+              Explore my compiler work
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
-        </main>
-      </section>
+        </section>
 
-      <section
-        id="about"
-        className="mx-auto w-full max-w-6xl px-8 pb-32 pt-16 text-left reveal"
-        data-reveal
-      >
-        <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:items-center">
-          <div className="space-y-5">
-            <p className="section-header text-fog/60">About Me</p>
-            <div className="space-y-4 text-lg text-fog/70">
-              <p>
-                I enjoy building highly performant and scalable systems
-                particularly for ML workloads. I've had the privilege of working with some of the brightest and most talented people in the space on everything from <br /> Kubernetes &rarr; Compilers &rarr; Kernels.
-              </p>
-              <p>
-                I like scrappy environments where teams move fast and iterate
-                through organized chaos.
-              </p>
+        <section id="substack" className="section" data-reveal>
+          <h2 className="section-header">Selected work</h2>
+          <ul className="work-list">
+            {selectedWork.map((item) => (
+              <li className="work-item" key={item.href}>
+                <p className="work-meta">
+                  {item.meta.map((part, index) => (
+                    <span key={part}>
+                      {part}
+                      {index < item.meta.length - 1 && " ·"}
+                    </span>
+                  ))}
+                </p>
+                <div>
+                  <h3 className="work-title">{item.title}</h3>
+                  <p className="work-description">{item.description}</p>
+                  {item.byline && <p className="work-byline">{item.byline}</p>}
+                  <a className="text-link mt-3" href={item.href}>
+                    {item.cta}
+                    <span className="sr-only">: {item.title}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {morePosts.length > 0 && (
+            <div className="more-posts">
+              <p className="edu-heading">More writing</p>
+              <ul>
+                {morePosts.map((post) => (
+                  <li key={post.link}>
+                    <a href={post.link}>{post.title}</a>
+                    <span className="more-posts-date">{post.date}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="space-y-3 text-sm uppercase tracking-[0.32em] text-fog/60">
-              <p>Hobbies</p>
-              <div className="flex flex-wrap gap-3 text-xs uppercase tracking-[0.3em] text-fog/60">
-                <span className="rounded-full border border-fog/15 px-4 py-2">
-                  Climbing
-                </span>
-                <span className="rounded-full border border-fog/15 px-4 py-2">
-                  Basketball
-                </span>
-                <span className="rounded-full border border-fog/15 px-4 py-2">
-                  Tennis
-                </span>
-                <span className="rounded-full border border-fog/15 px-4 py-2">
-                  Reading
-                </span>
-                <span className="rounded-full border border-fog/15 px-4 py-2">
-                  Traveling
-                </span>
-                <span className="rounded-full border border-fog/15 px-4 py-2">
-                  Food
-                </span>
+          )}
+          <a className="secondary-link mt-6" href="https://substack.com/@alexjhuang">
+            All posts on Substack
+            <span aria-hidden="true">→</span>
+          </a>
+        </section>
+
+        <section id="experience" className="section" data-reveal>
+          <h2 className="section-header">Experience</h2>
+          <ol className="entry-list">
+            {experiences.map((role, index) => (
+              <Role role={role} index={index} key={role.title} />
+            ))}
+          </ol>
+        </section>
+
+        <section id="about" className="section" data-reveal>
+          <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-14">
+            <div className="space-y-6">
+              <h2 className="section-header">About</h2>
+              <p className="text-xl leading-relaxed text-fog/90 md:text-2xl">
+                I like systems problems that get more interesting the closer
+                you get to the hardware, from Kubernetes to compilers to
+                kernels.
+              </p>
+              <div className="max-w-[60ch] space-y-4 text-lg text-fog/75">
+                <p>
+                  I've been lucky to work with some of the brightest people in
+                  the space, and I do my best work in scrappy environments
+                  where teams move fast and iterate through organized chaos.
+                </p>
+                <p>
+                  Outside of work, I write about fun problems, like whether you
+                  can build a computer out of billiard balls.
+                </p>
+              </div>
+              <div className="space-y-3">
+                <p className="edu-heading">Hobbies</p>
+                <ul className="flex flex-wrap gap-3 text-xs uppercase tracking-[0.25em] text-fog/75">
+                  {hobbies.map((hobby) => (
+                    <li className="rounded-full border border-fog/20 px-4 py-2" key={hobby}>
+                      {hobby}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <div className="space-y-3 pt-3">
-              <p className="text-sm text-fog/70">
-                If you're interested in working together, feel free to reach
-                out!
-              </p>
-              <div className="flex items-center gap-4 text-fog/70">
-                <a
-                  className="transition hover:text-ember"
-                  href="https://linkedin.com/in/alexjhuang"
-                  aria-label="LinkedIn"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-5 w-5"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 8.98h3.96V21H3V8.98zM9.5 8.98H13v1.64h.05c.49-.92 1.7-1.89 3.5-1.89 3.75 0 4.45 2.47 4.45 5.68V21H17v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9.5V8.98z" />
-                  </svg>
-                </a>
-                <a
-                  className="transition hover:text-ember"
-                  href="mailto:alexjinghuang@gmail.com"
-                  aria-label="Email"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-5 w-5"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col gap-4">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-[32px] border border-fog/15 bg-fog/5">
+            <div className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[32px] border border-fog/15 bg-fog/5 md:max-w-none">
               <img
                 src="/artifacts/processed_full_body.png"
-                alt="Alex Huang portrait"
+                alt="Portrait of Alex Huang"
                 className="h-full w-full object-cover object-[center_0%]"
               />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section
-        id="experience"
-        className="mx-auto w-full max-w-6xl px-8 pb-32 text-left reveal"
-        data-reveal
-      >
-        <div className="space-y-8">
-          <p className="section-header text-fog/60">Experience</p>
-          <div className="space-y-7">
-            {experiences.map((experience) => (
-              <div className="experience-row" key={experience.title}>
-                <div className="experience-icon">
-                  {experience.logo === "image" ? (
-                    <img
-                      src={experience.src}
-                      alt={`${experience.company} logo`}
-                      className="h-full w-full object-contain"
-                    />
-                  ) : (
-                    <span>{experience.initials}</span>
-                  )}
-                </div>
-                <div className="experience-card">
-                  <div className="experience-header">
-                    <div>
-                      <p className="experience-title">{experience.title}</p>
-                      <p className="experience-company">{experience.company}</p>
-                    </div>
-                    <div className="experience-meta">
-                      <span className="experience-date">{experience.dates}</span>
-                      <span className="experience-plus">+</span>
-                    </div>
-                  </div>
-                  <div className="experience-details">
-                    <ul>
-                      {experience.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="education"
-        className="mx-auto w-full max-w-6xl px-8 pb-32 text-left reveal"
-        data-reveal
-      >
-        <div className="space-y-8">
-          <p className="section-header text-fog/60">Education</p>
-          <div className="space-y-7">
+        <section id="education" className="section" data-reveal>
+          <h2 className="section-header">Education</h2>
+          <ul className="entry-list">
             {educationItems.map((item) => (
-              <div className="experience-row" key={item.school}>
-                <div className="experience-card education-card">
-                  <div className="education-logo">
-                    {item.logo === "image" ? (
-                      <img
-                        src={item.src}
-                        alt={`${item.school} logo`}
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <span>{item.initials}</span>
-                    )}
+              <li className="entry" key={item.school}>
+                <div className="entry-head">
+                  <img className="entry-logo" src={item.src} alt="" />
+                  <div className="entry-name">
+                    <h3 className="entry-title">{item.school}</h3>
+                    <p className="entry-sub">{item.title}</p>
                   </div>
-                  <div className="education-content">
-                    <div className="experience-header">
-                      <div>
-                        <p className="experience-title">{item.school}</p>
-                        <p className="experience-company">{item.title}</p>
-                      </div>
-                      <div className="experience-meta">
-                        <span className="experience-date">{item.dates}</span>
-                        <span className="experience-plus">+</span>
-                      </div>
-                    </div>
-                    <div className="experience-details">
-                      {item.csCourses && item.mathCourses ? (
-                        <div className="edu-columns">
-                          <div>
-                            <p className="edu-heading">Computer Science</p>
-                            <ul>
-                              {item.csCourses.map((course) => (
-                                <li key={`${course.name}-${course.code}`}>
-                                  <span className="edu-course-name">
-                                    {course.name}
-                                  </span>
-                                  <span className="edu-course-code">
-                                    {course.code}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div>
-                            <p className="edu-heading">Mathematics</p>
-                            <ul>
-                              {item.mathCourses.map((course) => (
-                                <li key={`${course.name}-${course.code}`}>
-                                  <span className="edu-course-name">
-                                    {course.name}
-                                  </span>
-                                  <span className="edu-course-code">
-                                    {course.code}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-                      ) : (
-                        <ul>
-                          {item.courses.map((course) => (
-                            <li key={course}>{course}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  </div>
+                  <p className="entry-dates">{item.dates}</p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="substack"
-        className="mx-auto w-full max-w-6xl px-8 pb-32 text-left reveal"
-        data-reveal
-      >
-        <div className="space-y-6">
-          <p className="section-header text-fog/60">Writing</p>
-          <div className="space-y-5">
-            {posts.map((post) => (
-              <a
-                key={post.link}
-                className="blog-banner"
-                style={{ backgroundImage: `url(${post.cover})` }}
-                href={post.link}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div className="blog-overlay" />
-                <div className="blog-content">
-                  <h3>{post.title}</h3>
-                  <div className="blog-tags">
-                    <span>{post.date}</span>
+                {item.csCourses && (
+                  <div className="entry-body">
+                    <details className="coursework">
+                      <summary>
+                        Coursework <Chevron />
+                      </summary>
+                      <div className="edu-columns">
+                        <CourseList heading="Computer Science" courses={item.csCourses} />
+                        <CourseList heading="Mathematics" courses={item.mathCourses} />
+                      </div>
+                    </details>
                   </div>
-                </div>
-              </a>
+                )}
+              </li>
             ))}
-          </div>
-          <a
-            className="blog-toggle inline-block"
-            href="https://substack.com/@alexjhuang"
-            target="_blank"
-            rel="noreferrer"
-          >
-            All posts on Substack
-          </a>
-        </div>
-      </section>
+          </ul>
+        </section>
 
-      {showSpotify && <section
-        id="spotify"
-        className="mx-auto w-full max-w-6xl px-8 pb-36 text-left reveal"
-        data-reveal
-      >
-        <div className="space-y-6">
-          <div className="flex items-center gap-3">
-            <span className="spotify-dot" />
-            <p className="section-header text-fog/60">Spotify</p>
+        <section id="contact" className="section" data-reveal>
+          <h2 className="section-header">Contact</h2>
+          <p className="mt-6 max-w-[40ch] text-xl leading-relaxed text-fog/90 md:text-2xl">
+            If you're interested in working together, feel free to reach out.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a className="contact-primary" href={`mailto:${email}`}>
+              Email me
+            </a>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {contactLinks.map((link) => (
+                <li key={link.label}>
+                  <a className="secondary-link" href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className={`spotify-card ${spotifyActive ? "" : "is-paused"}`}>
-            <div className="spotify-meta">
-              <div>
-                <p className="spotify-label">Listening today</p>
-                <p className="spotify-value">
-                  {formatMinutes(spotifyData.listeningTodayMinutes)}
-                </p>
-              </div>
-              <div className="spotify-tags">
-                <span>Top tracks</span>
-                <span>Top artists</span>
-                {spotifyData.currentlyPlaying?.name && <span>Now playing</span>}
-              </div>
+          <p className="mt-4 text-sm text-fog/70">{email}</p>
+        </section>
+
+        {showSpotify && <section
+          id="spotify"
+          className="section"
+          data-reveal
+        >
+          <div className="space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="spotify-dot" />
+              <h2 className="section-header">Spotify</h2>
             </div>
-            <div className="spotify-wave">
-              {spotifyWave.map((day, index) => {
-                const isToday = day.label === todayLabel;
-                return (
-                  <div
-                    className={`spotify-bar ${isToday ? "is-today" : ""}`}
-                    key={day.label}
-                    aria-label={`${day.label}${isToday ? ", today" : ""}`}
-                  >
+            <div className={`spotify-card ${spotifyActive ? "" : "is-paused"}`}>
+              <div className="spotify-meta">
+                <div>
+                  <p className="spotify-label">Listening today</p>
+                  <p className="spotify-value">
+                    {formatMinutes(spotifyData.listeningTodayMinutes)}
+                  </p>
+                </div>
+                <div className="spotify-tags">
+                  <span>Top tracks</span>
+                  <span>Top artists</span>
+                  {spotifyData.currentlyPlaying?.name && <span>Now playing</span>}
+                </div>
+              </div>
+              <div className="spotify-wave">
+                {spotifyWave.map((day, index) => {
+                  const isToday = day.label === todayLabel;
+                  return (
                     <div
-                      className="spotify-bar-inner"
-                      style={{
-                        "--bar-height": `${8 + day.energy * 106}px`,
-                        "--bar-delay": `${index * 120}ms`,
-                      }}
-                    />
-                    <span>{day.label}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="spotify-lists">
-              <div>
-                <p>Top tracks (last 4 weeks)</p>
-                <ul>
-                  {topTracks.length > 0 ? (
-                    topTracks.map((track) => (
-                      <li key={`${track.name}-${track.artist}`}>
-                        {track.artist ? `${track.name} — ${track.artist}` : track.name}
-                      </li>
-                    ))
-                  ) : (
-                    <li>No listening data yet.</li>
-                  )}
-                </ul>
+                      className={`spotify-bar ${isToday ? "is-today" : ""}`}
+                      key={day.label}
+                      aria-label={`${day.label}${isToday ? ", today" : ""}`}
+                    >
+                      <div
+                        className="spotify-bar-inner"
+                        style={{
+                          "--bar-height": `${8 + day.energy * 106}px`,
+                          "--bar-delay": `${index * 120}ms`,
+                        }}
+                      />
+                      <span>{day.label}</span>
+                    </div>
+                  );
+                })}
               </div>
-              <div>
-                <p>Top artists (last 4 weeks)</p>
-                <ul>
-                  {topArtists.length > 0 ? (
-                    topArtists.map((artist) => (
-                      <li key={artist.name}>{artist.name}</li>
-                    ))
-                  ) : (
-                    <li>No listening data yet.</li>
-                  )}
-                </ul>
+              <div className="spotify-lists">
+                <div>
+                  <p>Top tracks (last 4 weeks)</p>
+                  <ul>
+                    {topTracks.length > 0 ? (
+                      topTracks.map((track) => (
+                        <li key={`${track.name}-${track.artist}`}>
+                          {track.artist ? `${track.name} — ${track.artist}` : track.name}
+                        </li>
+                      ))
+                    ) : (
+                      <li>No listening data yet.</li>
+                    )}
+                  </ul>
+                </div>
+                <div>
+                  <p>Top artists (last 4 weeks)</p>
+                  <ul>
+                    {topArtists.length > 0 ? (
+                      topArtists.map((artist) => (
+                        <li key={artist.name}>{artist.name}</li>
+                      ))
+                    ) : (
+                      <li>No listening data yet.</li>
+                    )}
+                  </ul>
+                </div>
               </div>
+              <p className="spotify-note">
+                Updates nightly with the latest listening stats
+                {spotifyData.updatedAt ? ` (last sync: ${spotifyData.updatedAt}).` : "."}
+              </p>
             </div>
-            <p className="spotify-note">
-              Updates nightly with the latest listening stats
-              {spotifyData.updatedAt ? ` (last sync: ${spotifyData.updatedAt}).` : "."}
-            </p>
           </div>
-        </div>
-      </section>}
+        </section>}
+      </main>
 
       <SiteFooter />
     </div>
